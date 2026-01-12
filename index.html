@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виртуальный лабораторный стенд ОР</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-satellite-dish"></i> Виртуальный лабораторный стенд оптического рефлектометра</h1>
+            <div class="logo">
+                <i class="fas fa-flask"></i>
+                <span>OTDR Simulator</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="sidebar">
+                <div class="mode-buttons">
+                    <div class="mode-btn active" data-mode="both">ВС1 + ВС2</div>
+                    <div class="mode-btn" data-mode="reverse">ВС2 + ВС1</div>
+                    <div class="mode-btn" data-mode="none">Нет подключения</div>
+                </div>
+
+                <div class="section-title">
+                    <i class="fas fa-sliders-h"></i>
+                    Параметры рефлектометра
+                </div>
+
+                <div class="param-group">
+                    <div class="param-row">
+                        <div class="param-label">
+                            <i class="fas fa-bolt"></i>
+                            Мощность импульса (P₀)
+                        </div>
+                        <div class="param-value" id="P0_val">5.0 мВт</div>
+                    </div>
+                    <input type="range" id="P0" min="1" max="20" step="0.1" value="5">
+
+                    <div class="param-row">
+                        <div class="param-label">
+                            <i class="fas fa-clock"></i>
+                            Длительность импульса (tᵤ)
+                        </div>
+                        <div class="param-value" id="tu_val">100 нс</div>
+                    </div>
+                    <input type="range" id="tu" min="10" max="500" step="10" value="100">
+
+                    <div class="param-row">
+                        <div class="param-label">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Усиление (K)
+                        </div>
+                        <div class="param-value" id="K_val">1.0e+6</div>
+                    </div>
+                    <input type="range" id="K" min="100000" max="5000000" step="100000" value="1000000">
+
+                    <div class="param-row">
+                        <div class="param-label">
+                            <i class="fas fa-wave-square"></i>
+                            SMR (В/Вт)
+                        </div>
+                        <div class="param-value" id="SMR_val">10.0</div>
+                    </div>
+                    <input type="range" id="SMR" min="0.1" max="20" step="0.1" value="10.0">
+                </div>
+
+                <div class="section-title">
+                    <i class="fas fa-wave-square"></i>
+                    Параметры волокна 1 (ВС1)
+                </div>
+
+                <div class="param-group">
+                    <div class="param-row">
+                        <div class="param-label">
+                            <i class="fas fa-ruler"></i>
+                            Длина ВС1
+                        </div>
+                        <div class="param-value" id="L1_val">1.5 км</div>
+                    </div>
+                    <input type="range" id="L1" min="0.5" max="10" step="0.1" value="1.5">
+
+                    <div class="param-row">
+                        <div class="param-label">
+                            <i class="fas fa-chart-line-down"></i>
+                            Затухание ВС1
+                        </div>
+                        <div class="param-value" id="AL1_val">0.46 дБ/км</div>
+                    </div>
+                    <input type="range" id="AL1" min="0.1" max="2" step="0.01" value="0.46">
+
+                    <div class="param-row">
+                        <div class="param-label">
+                            <i class="fas fa-percentage"></i>
+                            Коэффициент отражения R1
+                        </div>
+                        <div class="param-value" id="R1_val">0.04</div>
+                    </div>
+                    <input type="range" id="R1" min="0.001" max="0.1" step="0.001" value="0.04">
+                </div>
+
+                <div class="section-title">
+                    <i class="fas fa-wave-square"></i>
+                    Параметры волокна 2 (ВС2)
+                </div>
+
+                <div class="param-group">
+                    <div class="param-row">
+                        <div class="param-label">
+                            <i class="fas fa-ruler"></i>
+                            Длина ВС2
+                        </div>
+                        <div class="param-value" id="L2_val">2.0 км</div>
+                    </div>
+                    <input type="range" id="L2" min="0.5" max="10" step="0.1" value="2.0">
+
+                    <div class="param-row">
+                        <div class="param-label">
+                            <i class="fas fa-chart-line-down"></i>
+                            Затухание ВС2
+                        </div>
+                        <div class="param-value" id="AL2_val">0.9 дБ/км</div>
+                    </div>
+                    <input type="range" id="AL2" min="0.1" max="2" step="0.01" value="0.9">
+
+                    <div class="param-row">
+                        <div class="param-label">
+                            <i class="fas fa-percentage"></i>
+                            Коэффициент отражения R2
+                        </div>
+                        <div class="param-value" id="R2_val">0.00003</div>
+                    </div>
+                    <input type="range" id="R2" min="0.000001" max="0.001" step="0.000001" value="0.00003">
+                </div>
+
+                <div class="section-title">
+                    <i class="fas fa-link"></i>
+                    Параметры сварки
+                </div>
+
+                <div class="param-group">
+                    <div class="param-row">
+                        <div class="param-label">
+                            <i class="fas fa-toggle-on"></i>
+                            Сварка включена
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="welded" checked>
+                        </div>
+                    </div>
+
+                    <div class="param-row">
+                        <div class="param-label">
+                            <i class="fas fa-exchange-alt"></i>
+                            Коэффициент пропускания (kps)
+                        </div>
+                        <div class="param-value" id="kps_val">0.6</div>
+                    </div>
+                    <input type="range" id="kps" min="0.1" max="1" step="0.01" value="0.6">
+
+                    <div class="param-row">
+                        <div class="param-label">
+                            <i class="fas fa-volume-up"></i>
+                            Уровень шума ФПУ (sko)
+                        </div>
+                        <div class="param-value" id="sko_val">0.008</div>
+                    </div>
+                    <input type="range" id="sko" min="0.001" max="0.02" step="0.001" value="0.008">
+
+                    <div class="param-row">
+                        <div class="param-label">
+                            <i class="fas fa-layer-group"></i>
+                            Накопление (N)
+                        </div>
+                        <div class="param-value" id="N_val">20000</div>
+                    </div>
+                    <input type="range" id="N" min="1000" max="50000" step="1000" value="20000">
+                </div>
+
+                <div class="buttons">
+                    <button class="btn btn-primary" onclick="generatePlot()">
+                        <i class="fas fa-play"></i> Снять рефлектограмму
+                    </button>
+                    <button class="btn btn-secondary" onclick="saveData()">
+                        <i class="fas fa-download"></i> Сохранить данные
+                    </button>
+                </div>
+
+                <div class="cursor-controls">
+                    <div class="section-title">
+                        <i class="fas fa-mouse-pointer"></i>
+                        Управление курсорами
+                    </div>
+                    <p style="font-size: 13px; color: #666; margin-bottom: 15px;">
+                        Кликните на графике, чтобы установить курсоры для измерений
+                    </p>
+
+                    <div class="cursor-info">
+                        <div class="cursor red">
+                            <h4><i class="fas fa-long-arrow-alt-right"></i> Курсор 1</h4>
+                            <div class="cursor-values">
+                                <div class="cursor-value">L₁: <span id="cursor1_L">0.50</span> км</div>
+                                <div class="cursor-value">P₁: <span id="cursor1_P">-25.0</span> дБ</div>
+                            </div>
+                        </div>
+
+                        <div class="cursor green">
+                            <h4><i class="fas fa-long-arrow-alt-right"></i> Курсор 2</h4>
+                            <div class="cursor-values">
+                                <div class="cursor-value">L₂: <span id="cursor2_L">1.00</span> км</div>
+                                <div class="cursor-value">P₂: <span id="cursor2_P">-28.5</span> дБ</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="measurement">
+                        <h4><i class="fas fa-ruler-combined"></i> Измерения</h4>
+                        <div class="measurement-values">
+                            <div class="measurement-value">
+                                <div class="label">Расстояние ΔL</div>
+                                <div class="value" id="deltaL">0.50 км</div>
+                            </div>
+                            <div class="measurement-value">
+                                <div class="label">Разность ΔP</div>
+                                <div class="value" id="deltaP">3.5 дБ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="plot-container">
+                    <div id="plot"></div>
+                    <div id="cursor1_line" class="cursor-line red" style="left: 25%;"></div>
+                    <div id="cursor2_line" class="cursor-line green" style="left: 50%;"></div>
+                </div>
+
+                <div class="info-panel">
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h4><i class="fas fa-route"></i> Общая длина тракта</h4>
+                            <p id="totalLength">3.5 км</p>
+                        </div>
+                        <div class="info-card">
+                            <h4><i class="fas fa-long-arrow-alt-down"></i> Общее затухание</h4>
+                            <p id="totalAttenuation">2.19 дБ</p>
+                        </div>
+                        <div class="info-card">
+                            <h4><i class="fas fa-bolt"></i> Мощность на конце</h4>
+                            <p id="endPower">-27.2 дБ</p>
+                        </div>
+                        <div class="info-card">
+                            <h4><i class="fas fa-wrench"></i> Потери на сварке</h4>
+                            <p id="spliceLoss">0.46 дБ</p>
+                        </div>
+                        <div class="info-card">
+                            <h4><i class="fas fa-wave-square"></i> Обратное рассеяние ВС1</h4>
+                            <p id="AS1_val">1.84e-4</p>
+                        </div>
+                        <div class="info-card">
+                            <h4><i class="fas fa-wave-square"></i> Обратное рассеяние ВС2</h4>
+                            <p id="AS2_val">3.6e-4</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><i class="fas fa-graduation-cap"></i> Виртуальный лабораторный стенд для изучения метода обратного рассеяния в волоконных световодах</p>
+            <p style="margin-top: 10px; font-size: 12px; color: #888;">
+                © 2024 Лаборатория волоконно-оптических систем | Версия 2.0
+            </p>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
